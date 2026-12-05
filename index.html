@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cozyspy</title>
 <meta name="description" content="A little book of windows to peek through, in and out of rooms, in every season. From Maya's watercolors.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
 <style>
 :root {
   /* one small hand-made book lying on a dark table by a fire; the page is the whole interface,
@@ -18,7 +15,6 @@
   --table: #24160d;
   --table-lit: #3b2617;
   --ember: #e8a04a;
-  --hand: 'Shadows Into Light Two', 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
   --bw: min(90vw, calc((100vh - 136px) * .68), 520px);
   color-scheme: light;
 }
@@ -26,7 +22,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
-  background: var(--table); color: var(--ink); font-family: var(--hand);
+  background: var(--table); color: var(--ink); font-family: system-ui, sans-serif;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: calc(var(--bw) * .04); overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
 }
@@ -43,7 +39,7 @@ body.held { --bw: min(90vw, calc((100vh - 196px) * .68), 520px); padding-top: 46
 @supports (height: 100dvh) { body.held { --bw: min(90vw, calc((100dvh - 196px) * .68), 520px); } }
 body.held .tray { cursor: default; }
 
-.book { position: relative; width: var(--bw); aspect-ratio: 17 / 25; perspective: calc(var(--bw) * 3.6); font-size: calc(var(--bw) * .057); cursor: pointer; touch-action: pan-y; }
+.book { position: relative; width: var(--bw); aspect-ratio: 17 / 25; perspective: calc(var(--bw) * 3.6); cursor: pointer; touch-action: pan-y; }
 .book::before {  /* the rest of the pages, under the top one */
   content: ""; position: absolute; inset: 0; transform: translate(1.1%, .8%); background: #ddd6c6; border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), calc(var(--bw) * .025) calc(var(--bw) * .04) calc(var(--bw) * .1) rgba(0, 0, 0, .6);
@@ -58,44 +54,45 @@ body.held .tray { cursor: default; }
 .paint { transition: opacity .4s; }
 .wet .paint { opacity: 0; }
 
-/* cover and back cover */
-.title { position: absolute; left: 0; right: 0; top: 32%; transform: translateY(-50%); margin: 0; text-align: center; font-size: 2.25em; font-weight: 400; line-height: 1.02; letter-spacing: .14em; text-indent: .14em; -webkit-text-stroke: .018em var(--ink); }
-.by { position: absolute; left: 29.5%; top: 85.6%; margin: 0; font-size: .74em; transform: rotate(-4deg); }
+/* the cover's lettering is drawn on the picture; this is its name for anyone who can't see it */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* a window page: just the picture, in its pencil square */
 .page { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 5%; }
 .pane { position: relative; width: 100%; aspect-ratio: 1; }
-.num { position: absolute; bottom: 1.8%; font-size: .62em; color: var(--pencil); }
+.num { position: absolute; bottom: 2%; width: 3.4%; color: var(--pencil); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .num.l { left: 5%; } .num.r { right: 5%; }
 
-/* the paint tray: four pans, one for each season, and the page turns either side */
+/* the paint tray: four pans, one for each season (a snowflake, a blossom, a sun, a leaf), and the page turns either side */
 .tray { width: var(--bw); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.turn { width: 46px; height: 46px; flex: none; border: 0; border-radius: 50%; background: rgba(243, 239, 228, .12); color: var(--paper); font: 400 30px/1 var(--hand); cursor: pointer; padding: 0 0 4px; }
+.turn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(243, 239, 228, .12); color: var(--paper); cursor: pointer; padding: 0; }
+.turn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .turn:disabled { opacity: .25; cursor: default; }
-.pans { display: flex; gap: 4px; margin: 0; padding: 7px 8px 5px; border: 0; background: #f7f5ee; border-radius: 12px; box-shadow: 0 3px 10px rgba(0, 0, 0, .45), inset 0 -3px 0 rgba(0, 0, 0, .08); }
-.pan { display: grid; justify-items: center; gap: 2px; width: 54px; padding: 3px 0 1px; border: 0; border-radius: 9px; background: none; color: var(--ink); font: 400 14px/1.1 var(--hand); cursor: pointer; }
-.pan i { display: block; width: 34px; height: 30px; border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%; background: radial-gradient(circle at 38% 34%, var(--c2), var(--c1) 72%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
+.pans { display: flex; gap: 6px; margin: 0; padding: 7px 8px; border: 0; background: #f7f5ee; border-radius: 12px; box-shadow: 0 3px 10px rgba(0, 0, 0, .45), inset 0 -3px 0 rgba(0, 0, 0, .08); }
+.pan { display: grid; place-items: center; width: 50px; height: 46px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--ink); cursor: pointer; }
+.pan i { display: grid; place-items: center; width: 40px; height: 36px; border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%; background: radial-gradient(circle at 38% 34%, var(--c2), var(--c1) 72%); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
+.pan svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .pan[aria-checked="true"] { background: #e6e1d2; box-shadow: inset 0 0 0 2px var(--ink); }
 .pan[data-s="winter"] { --c1: #9dbad2; --c2: #dbe7f1; }
 .pan[data-s="spring"] { --c1: #e98fa8; --c2: #f8cdd7; }
 .pan[data-s="summer"] { --c1: #5f9a48; --c2: #a8cf7c; }
 .pan[data-s="fall"]   { --c1: #cf6f22; --c2: #f0b060; }
 button:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
-@media (max-width: 360px) { .pan { width: 46px; font-size: 12px; } .turn { width: 40px; height: 40px; } }
+@media (max-width: 360px) { .pan { width: 44px; } .pan i { width: 36px; } .turn { width: 40px; height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .leaf, .leaf.turned, .paint { transition-duration: .01s; transition-delay: 0s; } }
 </style>
 </head>
 <body>
 <main class="book" id="book" aria-label="Cozyspy, a book of windows"></main>
 <nav class="tray" aria-label="Book controls">
-  <button class="turn" id="prev" aria-label="Turn back a page">&lsaquo;</button>
+  <button class="turn" id="prev" aria-label="Turn back a page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12.4 15.6 19.5"/></svg></button>
   <div class="pans" role="radiogroup" aria-label="Season">
-    <button class="pan" id="pan-winter" role="radio" data-s="winter" aria-checked="false"><i></i>winter</button>
-    <button class="pan" id="pan-spring" role="radio" data-s="spring" aria-checked="false"><i></i>spring</button>
-    <button class="pan" id="pan-summer" role="radio" data-s="summer" aria-checked="false"><i></i>summer</button>
-    <button class="pan" id="pan-fall" role="radio" data-s="fall" aria-checked="false"><i></i>fall</button>
+    <button class="pan" id="pan-winter" role="radio" data-s="winter" aria-checked="false" aria-label="Winter" title="Winter"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.3 7.4l15.4 9.2M19.7 7.4 4.3 16.6M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4"/></svg></i></button>
+    <button class="pan" id="pan-spring" role="radio" data-s="spring" aria-checked="false" aria-label="Spring" title="Spring"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.6" r="3"/><circle cx="17.1" cy="10.3" r="3"/><circle cx="15.2" cy="16.4" r="3"/><circle cx="8.8" cy="16.4" r="3"/><circle cx="6.9" cy="10.3" r="3"/><circle cx="12" cy="12" r="1.4"/></svg></i></button>
+    <button class="pan" id="pan-summer" role="radio" data-s="summer" aria-checked="false" aria-label="Summer" title="Summer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg></i></button>
+    <button class="pan" id="pan-fall" role="radio" data-s="fall" aria-checked="false" aria-label="Fall" title="Fall"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4.5C11 4 5.6 8.4 6.4 16.2 14 17 19.2 12.6 19.5 4.5ZM4 20 15 9"/></svg></i></button>
   </div>
-  <button class="turn" id="next" aria-label="Turn the page">&rsaquo;</button>
+  <button class="turn" id="next" aria-label="Turn the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12.4 8.4 19.5"/></svg></button>
 </nav>
 
 <script>
@@ -176,6 +173,56 @@ function pencil(c, x1, y1, x2, y2, { col = '96,93,88', a = 0.55, w = 1.6, jit = 
     for (let i = 0; i <= n; i++) { const t = i / n, x = x1 + (x2 - x1) * t + ox + rnd(-jit, jit), y = y1 + (y2 - y1) * t + oy + rnd(-jit, jit); if (i) c.lineTo(x, y); else c.moveTo(x, y); }
     c.stroke();
   }
+}
+// lettering: not a font. Each letter is a few pen strokes, after the capitals on Maya's own cover (plain, a little
+// uneven, drawn with a fine black pen), and every stroke wobbles as a hand does. 'c' strokes are curves, 'l' straight.
+const GLYPH = {
+  C: [['c', [.86, .2], [.6, .03], [.24, .12], [.06, .5], [.22, .87], [.58, .98], [.9, .8]]],
+  O: [['c', [.52, .03], [.2, .13], [.05, .5], [.2, .88], [.5, .98], [.82, .86], [.95, .5], [.8, .12], [.48, .02], [.4, .07]]],
+  Z: [['l', [.08, .06], [.92, .03], [.1, .96], [.95, .93]]],
+  Y: [['l', [.04, .03], [.5, .52]], ['l', [.96, .02], [.5, .52], [.47, .98]]],
+  S: [['c', [.86, .17], [.6, .03], [.28, .07], [.12, .25], [.3, .44], [.68, .56], [.87, .77], [.66, .95], [.34, .97], [.1, .82]]],
+  P: [['l', [.16, .02], [.13, .98]], ['c', [.16, .06], [.6, .02], [.9, .2], [.84, .43], [.55, .54], [.15, .52]]],
+};
+// "by Maya", in joined-up writing; in its own little box, the line the letters sit on at y = 40
+const BY_MAYA = [
+  ['l', [4, 6], [5, 24], [5, 40]], ['c', [5, 32], [11, 23], [19, 25], [20, 33], [14, 40], [6, 38]],                      // b
+  ['c', [28, 23], [30, 36], [36, 39], [41, 24]], ['c', [41, 23], [41, 40], [38, 54], [31, 57], [28, 52]],              // y
+  ['l', [62, 40], [64, 10], [72, 34], [80, 10], [84, 40]],                                                              // M
+  ['c', [104, 26], [97, 23], [92, 30], [94, 38], [100, 39], [105, 28]], ['c', [105, 24], [106, 37], [110, 40], [114, 34]],   // a
+  ['c', [114, 24], [116, 37], [122, 39], [127, 24]], ['c', [127, 23], [127, 42], [124, 55], [117, 57], [114, 52]],     // y
+  ['c', [146, 26], [139, 23], [134, 30], [136, 38], [142, 39], [147, 28]], ['c', [147, 24], [148, 37], [152, 40], [157, 36]], // a
+];
+function penStroke(c, kind, pts, w, wob) {
+  pts = pts.map(([x, y]) => [x + gauss() * wob, y + gauss() * wob]);
+  let P = pts;
+  if (kind === 'c') {                                                    // a smooth curve through the points
+    P = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      for (let k = 0; k < 10; k++) { const t = k / 10, t2 = t * t, t3 = t2 * t; P.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t3))); }
+    }
+    P.push(pts[pts.length - 1]);
+  }
+  c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#1d1b19';
+  for (const [k, a] of [[1, 0.93], [0.55, 0.4]]) {                       // the line, and a second lighter pass a hair off it
+    c.globalAlpha = a; c.lineWidth = w * k; c.beginPath();
+    P.forEach(([x, y], i) => { const xx = x + (k < 1 ? w * 0.22 : 0), yy = y + (k < 1 ? -w * 0.12 : 0); if (i) c.lineTo(xx, yy); else c.moveTo(xx, yy); });
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+}
+// a word in capitals, centred on cx, its letters h tall: each one a little off level, a little off size
+function handLetter(c, word, cx, top, h, w) {
+  const lw = h * 0.7, gap = h * 0.3, x0 = cx - (word.length * lw + (word.length - 1) * gap) / 2;
+  [...word].forEach((ch, i) => {
+    const k = rnd(0.94, 1.06), rot = rnd(-0.05, 0.05), ox = x0 + i * (lw + gap) + rnd(-3, 3), oy = top + rnd(-5, 5), sn = Math.sin(rot), cs = Math.cos(rot);
+    for (const [kind, ...pts] of GLYPH[ch]) penStroke(c, kind, pts.map(([x, y]) => { const px = (x - 0.5) * lw * k, py = (y - 0.5) * h * k; return [ox + lw / 2 + px * cs - py * sn, oy + h / 2 + px * sn + py * cs]; }), w, h * 0.012);
+  });
+}
+function signature(c, x, y, k, rot, w) {
+  const sn = Math.sin(rot), cs = Math.cos(rot);
+  for (const [kind, ...pts] of BY_MAYA) penStroke(c, kind, pts.map(([px, py]) => [x + (px * cs - py * sn) * k, y + (px * sn + py * cs) * k]), w, 0.5 * k);
 }
 // pigment settles into the paper's tooth: speckle the paint (only where there is paint)
 let grainTile;
@@ -465,6 +512,7 @@ function paintCover(c, s) {
   }
   c.strokeStyle = '#1d1b19'; c.lineWidth = 5; c.lineJoin = 'round';
   for (const o of [0, 1.2]) { c.save(); c.translate(o, -o); keyhole(c); c.stroke(); c.restore(); }
+  seed(303); handLetter(c, 'COZY', 425, 286, 106, 6.5); handLetter(c, 'SPY', 425, 420, 106, 6.5); signature(c, 258, 1066, 1.3, -0.05, 3.6);
   live.push({ ...FRONT[s], n: 40, W: CW, H: CH, path: keyhole });
   return live;
 }
@@ -551,15 +599,16 @@ if (held) {
 let season = SEASONS.includes(store.get('season')) ? store.get('season') : SEASONS[[0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][new Date().getMonth()]];
 let page = held ? 0 : Math.max(0, Math.min(PAGES.length - 1, +store.get('page') || 0));
 
+const DIGIT = { 2: 'M2.5 5.5C4 1 10.5 1 10 6.2 9.6 10 4.5 13 2.4 18.2L11.6 17.8', 3: 'M2.6 3.4C6 .6 11.2 2 9.4 6.8 8.6 8.8 6.4 9.6 5 9.6 9.4 10 11.4 13 9.4 16 7.4 18.8 3.4 18.2 2.2 16', 4: 'M8.2 1.4 2.2 12.4 12.2 12M9 6.2 9.2 18.8' };   // pencilled page numbers
 PAGES.forEach((P, i) => {
   const el = document.createElement('section'); el.className = 'leaf'; el.style.zIndex = PAGES.length - i;
   const cover = P.kind !== 'window', W = cover ? CW : 900, H = cover ? CH : 900;
   const cv = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const paint = cv(), liveC = cv(); paint.className = 'paint'; liveC.setAttribute('aria-hidden', 'true');
   if (P.kind === 'cover') {
-    paint.setAttribute('role', 'img'); paint.setAttribute('aria-label', 'A wooden door with a keyhole, and a small tree seen through it');
+    paint.setAttribute('role', 'img'); paint.setAttribute('aria-label', 'A wooden door with a keyhole. Hand-lettered in the keyhole: Cozyspy, by Maya. A small tree is seen through it');
     el.append(paint, liveC);
-    el.insertAdjacentHTML('beforeend', '<h1 class="title">COZY<br>SPY</h1><p class="by">by Maya</p>');
+    el.insertAdjacentHTML('beforeend', '<h1 class="sr">Cozyspy, by Maya</h1>');
   } else if (P.kind === 'back') {
     paint.setAttribute('role', 'img'); paint.setAttribute('aria-label', 'A red Christmas bauble');
     el.append(paint, liveC);
@@ -568,7 +617,7 @@ PAGES.forEach((P, i) => {
     const pg = document.createElement('div'); pg.className = 'page';
     pg.innerHTML = '<div class="pane"></div>';
     pg.querySelector('.pane').append(paint, liveC);
-    el.append(pg); el.insertAdjacentHTML('beforeend', `<span class="num ${P.num % 2 ? 'r' : 'l'}">${P.num}</span>`);
+    el.append(pg); el.insertAdjacentHTML('beforeend', `<svg class="num ${P.num % 2 ? 'r' : 'l'}" viewBox="0 0 14 20" role="img" aria-label="page ${P.num}"><path d="${DIGIT[P.num]}"/></svg>`);
   }
   book.append(el); leaves.push({ P, el, paint, liveC, W, H, season: null, live: [] });
 });
@@ -590,7 +639,7 @@ const prev = document.getElementById('prev'), next = document.getElementById('ne
 function show() {
   leaves.forEach((L, i) => { L.el.classList.toggle('turned', i < page); L.el.setAttribute('aria-hidden', i !== page); });
   prev.disabled = page === 0;
-  const last = page === PAGES.length - 1; next.setAttribute('aria-label', last ? 'Close the book' : page === 0 ? 'Open the book' : 'Turn the page'); next.innerHTML = last ? '&#8617;' : '&rsaquo;';
+  const last = page === PAGES.length - 1; next.setAttribute('aria-label', last ? 'Close the book' : page === 0 ? 'Open the book' : 'Turn the page'); next.firstElementChild.firstElementChild.setAttribute('d', last ? 'M19 18.5V11a3 3 0 0 0-3-3H5M9.5 3.5 5 8l4.5 4.5' : 'M9 4.5 16.5 12.4 8.4 19.5');
   pans.forEach((b) => b.setAttribute('aria-checked', b.dataset.s === season));
   ensure(page); setTimeout(() => { ensure(page + 1); ensure(page - 1); }, 80);
 }
