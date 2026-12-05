@@ -61,16 +61,10 @@ body.held .tray { cursor: default; }
 /* cover and back cover */
 .title { position: absolute; left: 0; right: 0; top: 32%; transform: translateY(-50%); margin: 0; text-align: center; font-size: 2.25em; font-weight: 400; line-height: 1.02; letter-spacing: .14em; text-indent: .14em; -webkit-text-stroke: .018em var(--ink); }
 .by { position: absolute; left: 29.5%; top: 85.6%; margin: 0; font-size: .74em; transform: rotate(-4deg); }
-.open { position: absolute; right: 5%; bottom: 2.2%; margin: 0; font-size: .62em; color: #3a2a1c; background: rgba(243, 239, 228, .82); padding: .1em .6em; border-radius: 1em; }
-.scroll { position: absolute; left: 21%; width: 58%; top: 18%; height: 30%; margin: 0; display: grid; place-items: center; text-align: center; font-size: 1.02em; line-height: 1.2; text-wrap: balance; }
 
-/* a window page: Maya's words, the picture in its pencil square, the rest of her words */
-.page { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto 1fr; padding: 4.5% 7% 3%; }
-.cap { margin: 0; line-height: 1.16; text-wrap: balance; }
-.cap.top { align-self: end; padding-bottom: .25em; }
-.cap.bottom { align-self: start; padding-top: .2em; }
+/* a window page: just the picture, in its pencil square */
+.page { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 5%; }
 .pane { position: relative; width: 100%; aspect-ratio: 1; }
-.dir { display: block; margin-top: .35em; font-size: .64em; color: var(--pencil); text-align: right; }
 .num { position: absolute; bottom: 1.8%; font-size: .62em; color: var(--pencil); }
 .num.l { left: 5%; } .num.r { right: 5%; }
 
@@ -111,16 +105,12 @@ button:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
    Everything is painted in the browser: each wash is a stack of see-through,
    wobbly-edged shapes, the way wet paint pools on paper. */
 
-// ---------------------------------------------------------------- the book: pages and Maya's words
+// ---------------------------------------------------------------- the book: its pages (pictures only, no words)
 const PAGES = [
   { kind: 'cover' },
-  { kind: 'window', id: 'tree', num: 2, dir: 'outside, looking in',
-    top: { winter: 'Look through the window that’s got frost nipping at the edges. Stand on your' },
-    bottom: { winter: 'tippy toes in the cold snow.' } },
-  { kind: 'window', id: 'pines', num: 3, dir: 'inside, looking out',
-    top: { winter: 'Looking out from in you can barely see the bottoms of the trees. The snow storm' },
-    bottom: { winter: 'has passed but has left a gift for you:' } },
-  { kind: 'window', id: 'fire', num: 4, dir: 'outside, looking in', top: {}, bottom: {} },
+  { kind: 'window', id: 'tree', num: 2 },      // outside, looking in
+  { kind: 'window', id: 'pines', num: 3 },     // inside, looking out
+  { kind: 'window', id: 'fire', num: 4 },      // outside, looking in
   { kind: 'back' },
 ];
 const SEASONS = ['winter', 'spring', 'summer', 'fall'];
@@ -479,20 +469,11 @@ function paintCover(c, s) {
   return live;
 }
 function paintBack(c) {
-  seed(91);
-  const x0 = 150, x1 = 700, y0 = 200, y1 = 640;                        // the scroll
-  c.fillStyle = 'rgba(196,150,100,.34)'; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-  c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); woodPencil(c, x0 + 8, y0, x1 - x0 - 16, y1 - y0, 620, []); c.restore();
-  c.strokeStyle = 'rgba(150,96,46,.9)'; c.lineWidth = 3.5; c.lineCap = 'round';
-  for (const [y, sgn] of [[y0, -1], [y1, 1]]) {
-    c.beginPath(); c.moveTo(x0 - 26, y); c.lineTo(x1 + 26, y); c.stroke();
-    for (const [x, d] of [[x0 - 26, -1], [x1 + 26, 1]]) { c.beginPath(); for (let a = 0; a < TAU * 1.6; a += 0.2) { const r = 22 - a * 1.9, px = x + d * (22 - Math.cos(a) * r), py = y + sgn * Math.sin(a) * r; if (a) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); }
-  }
-  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y1); c.moveTo(x1, y0); c.lineTo(x1, y1); c.stroke();
-  wash(c, ell(425, 940, 150, 148, 30), [214, 62, 48], 0.96, { n: 12, v: 0.06, base: 0.02, rounds: 2 });      // the red bauble, in gouache
-  wash(c, ell(352, 872, 17, 36, 8, 0.6), [246, 196, 190], 0.9, { n: 8, v: 0.14, base: 0.06, rounds: 1 }); wash(c, ell(392, 846, 11, 17, 8, 0.9), [246, 196, 190], 0.9, { n: 8, v: 0.14, base: 0.06, rounds: 1 });
+  seed(91);                                                            // the red bauble, in gouache
+  wash(c, ell(425, 660, 190, 188, 30), [214, 62, 48], 0.96, { n: 12, v: 0.06, base: 0.02, rounds: 2 });
+  wash(c, ell(332, 574, 22, 46, 8, 0.6), [246, 196, 190], 0.9, { n: 8, v: 0.14, base: 0.06, rounds: 1 }); wash(c, ell(384, 540, 14, 22, 8, 0.9), [246, 196, 190], 0.9, { n: 8, v: 0.14, base: 0.06, rounds: 1 });
   grain(c, CW, CH);
-  c.strokeStyle = '#1d1b19'; c.lineWidth = 6; c.beginPath(); c.ellipse(425, 772, 9, 20, 0.08, 0, TAU); c.stroke();
+  c.strokeStyle = '#1d1b19'; c.lineWidth = 7; c.beginPath(); c.ellipse(425, 448, 11, 25, 0.08, 0, TAU); c.stroke();
   return [];
 }
 
@@ -578,16 +559,15 @@ PAGES.forEach((P, i) => {
   if (P.kind === 'cover') {
     paint.setAttribute('role', 'img'); paint.setAttribute('aria-label', 'A wooden door with a keyhole, and a small tree seen through it');
     el.append(paint, liveC);
-    el.insertAdjacentHTML('beforeend', '<h1 class="title">COZY<br>SPY</h1><p class="by">by Maya</p><p class="open">tap to open</p>');
+    el.insertAdjacentHTML('beforeend', '<h1 class="title">COZY<br>SPY</h1><p class="by">by Maya</p>');
   } else if (P.kind === 'back') {
-    paint.setAttribute('role', 'img'); paint.setAttribute('aria-label', 'A scroll, and a red Christmas bauble');
+    paint.setAttribute('role', 'img'); paint.setAttribute('aria-label', 'A red Christmas bauble');
     el.append(paint, liveC);
-    el.insertAdjacentHTML('beforeend', '<p class="scroll">Peek through the windows of the different holidays</p>');
   } else {
     paint.setAttribute('role', 'img');
     const pg = document.createElement('div'); pg.className = 'page';
-    pg.innerHTML = '<p class="cap top"></p><div class="pane"></div><p class="cap bottom"><span class="words"></span><span class="dir"></span></p>';
-    pg.querySelector('.pane').append(paint, liveC); pg.querySelector('.dir').textContent = P.dir;
+    pg.innerHTML = '<div class="pane"></div>';
+    pg.querySelector('.pane').append(paint, liveC);
     el.append(pg); el.insertAdjacentHTML('beforeend', `<span class="num ${P.num % 2 ? 'r' : 'l'}">${P.num}</span>`);
   }
   book.append(el); leaves.push({ P, el, paint, liveC, W, H, season: null, live: [] });
@@ -601,7 +581,6 @@ function ensure(i) {                       // paint page i for this season, if i
   else if (L.P.kind === 'back') L.live = paintBack(c);
   else {
     L.live = PAINT[L.P.id](c, season); grain(c, 900, 900); seed(5 + i); pencilSquare(c);
-    L.el.querySelector('.cap.top').textContent = L.P.top[season] || ''; L.el.querySelector('.words').textContent = L.P.bottom[season] || '';
     L.paint.setAttribute('aria-label', `Watercolor: ${NAMES[L.P.id]}, in ${season}`);
   }
   L.season = season;

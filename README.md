@@ -8,7 +8,7 @@ from out in the snow, the little trees seen from indoors, and the fireside.
 
 * Tap the cover to open the book; tap or swipe a page to turn it (← → on a keyboard).
 * The paint tray under the book sets the season for every window (1–4 on a keyboard).
-* Maya's words are on the winter pages. The other seasons are waiting for theirs.
+* No words inside: just the pictures.
 
 Everything is painted in the browser: each wash is a stack of see-through,
 wobbly-edged shapes, the way wet paint pools on paper. One file, `index.html`, no build.
@@ -20,4 +20,4 @@ there it is opened as `index.html?held`, which drops the table so the room shows
 
 1. Write a `paintSomething(c, season)` function that paints onto a 900 × 900 canvas
    and returns the list of things that move (snow, rain, fire…).
-2. Add it to `PAINT`, and add a page to `PAGES` with its words for each season.
+2. Add it to `PAINT`, and add a page for it to `PAGES`.
