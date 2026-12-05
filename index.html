@@ -39,6 +39,9 @@ body::before {   /* the table top, with firelight coming from low on the left */
 }
 body.held { background: transparent; }      /* held up inside another room (Frisky): that room shows behind it */
 body.held::before { display: none; }
+body.held { --bw: min(90vw, calc((100vh - 196px) * .68), 520px); padding-top: 46px; cursor: pointer; }   /* room for that room's "put the book down" */
+@supports (height: 100dvh) { body.held { --bw: min(90vw, calc((100dvh - 196px) * .68), 520px); } }
+body.held .tray { cursor: default; }
 
 .book { position: relative; width: var(--bw); aspect-ratio: 17 / 25; perspective: calc(var(--bw) * 3.6); font-size: calc(var(--bw) * .057); cursor: pointer; touch-action: pan-y; }
 .book::before {  /* the rest of the pages, under the top one */
@@ -560,7 +563,10 @@ const book = document.getElementById('book'), leaves = [];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k) { try { return localStorage.getItem('cozyspy.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('cozyspy.' + k, v); } catch (e) { /* a book with no memory still reads fine */ } } };
 const held = new URLSearchParams(location.search).has('held');
-if (held) document.body.classList.add('held');
+if (held) {
+  document.body.classList.add('held');
+  document.body.addEventListener('click', (e) => { if (e.target === document.body) parent.postMessage({ cozyspy: 'close' }, '*'); });   // a tap beside the book puts it down
+}
 let season = SEASONS.includes(store.get('season')) ? store.get('season') : SEASONS[[0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][new Date().getMonth()]];
 let page = held ? 0 : Math.max(0, Math.min(PAGES.length - 1, +store.get('page') || 0));
 
